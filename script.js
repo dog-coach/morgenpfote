@@ -1,30 +1,36 @@
 
 
-var language = "de";
+
+var language = sessionStorage.getItem("language") || "de";
 
 function changeLanguage() {
     if (language == "de") {
         english = document.querySelectorAll(".en");
+
         for (const element of english) {
             console.log({ element });
             element.style.display = "block";
         }
 
         deutsch = document.querySelectorAll(".de");
+
         for (const element of deutsch) {
             console.log({ element });
             element.style.display = "none";
         }
 
         language = "en";
+
     } else {
         english = document.querySelectorAll(".en");
+
         for (const element of english) {
             console.log({ element });
             element.style.display = "none";
         }
 
         deutsch = document.querySelectorAll(".de");
+
         for (const element of deutsch) {
             console.log({ element });
             element.style.display = "block";
@@ -32,17 +38,42 @@ function changeLanguage() {
 
         language = "de";
     }
+
+    sessionStorage.setItem("language", language);
 }
 
+
 document.addEventListener("DOMContentLoaded", function () {
-    english = document.querySelectorAll(".en");
-    for (const element of english) {
-        element.style.display = "none";
+
+    if (language == "en") {
+
+        english = document.querySelectorAll(".en");
+
+        for (const element of english) {
+            element.style.display = "block";
+        }
+
+        deutsch = document.querySelectorAll(".de");
+
+        for (const element of deutsch) {
+            element.style.display = "none";
+        }
+
+    } else {
+
+        english = document.querySelectorAll(".en");
+
+        for (const element of english) {
+            element.style.display = "none";
+        }
+
+        deutsch = document.querySelectorAll(".de");
+
+        for (const element of deutsch) {
+            element.style.display = "block";
+        }
+
     }
 
-    deutsch = document.querySelectorAll(".de");
-    for (const element of deutsch) {
-        element.style.display = "block";
-    }
 });
 
